@@ -10,7 +10,8 @@
       "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "package": "app.sawa.mobile",
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.CAMERA"]
+      "permissions": ["android.permission.CAMERA"],
+      "versionCode": 2
     },
     "experiments": {
       "reactCompiler": true,
@@ -58,6 +59,7 @@
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
-    }
+    },
+    "version": "0.1.1"
   }
 }
