@@ -3,3 +3,31 @@
 
 @import 'heroui-native/styles';
 @source '../node_modules/heroui-native/lib';
+
+/*
+ * Sawa palette and type. One object carries the identity: the deal ticket, split by a
+ * perforated seam with a jade "=" on it (sawa: equal, fair). Everything around it stays quiet.
+ */
+@theme {
+  --color-paper: #e9eeea;
+  --color-paper-dark: #0c1512;
+  --color-ticket: #ffffff;
+  --color-ticket-dark: #15221d;
+  --color-ink: #10231c;
+  --color-ink-dark: #e6efea;
+  --color-muted: #5e6e66;
+  --color-muted-dark: #93a59c;
+  --color-jade: #0b7a55;
+  --color-jade-soft: #dcefe6;
+  --color-jade-deep: #0d3a2b;
+  --color-marigold: #f0b429;
+  --color-marigold-soft: #fdf1d3;
+  --color-marigold-ink: #6b4a00;
+  --color-alarm: #a3261b;
+  --color-alarm-soft: #fbe3e1;
+
+  --font-display: 'BricolageGrotesque_800ExtraBold';
+  --font-display-bold: 'BricolageGrotesque_700Bold';
+  --font-body: 'Figtree_400Regular';
+  --font-body-medium: 'Figtree_600SemiBold';
+}
