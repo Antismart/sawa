@@ -1,5 +1,5 @@
-import { UpstreamError } from '../lib/coingecko'
-import { buildQuote } from '../lib/quote'
+import { UpstreamError } from '../lib/coingecko.js'
+import { buildQuote } from '../lib/quote.js'
 
 export async function GET(request: Request): Promise<Response> {
   try {

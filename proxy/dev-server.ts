@@ -5,8 +5,8 @@
  */
 import { createServer } from 'node:http'
 
-import { GET as health } from './api/health'
-import { GET as quote } from './api/quote'
+import { GET as health } from './api/health.js'
+import { GET as quote } from './api/quote.js'
 
 const routes: Record<string, (req: Request) => Response | Promise<Response>> = {
   '/api/health': health,

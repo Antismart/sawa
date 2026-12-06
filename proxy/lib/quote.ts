@@ -5,7 +5,7 @@ import {
   getToken,
   UpstreamError,
   WSOL_MINT,
-} from "./coingecko";
+} from "./coingecko.js";
 
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const FIATS = new Set([

@@ -1,0 +1,5 @@
+# Never upload local secrets with the source; the key is set as a Vercel env var.
+.env
+.env.*
+!.env.example
+dev-server.ts
