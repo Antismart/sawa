@@ -13,6 +13,17 @@ both: a rate each phone fetches on its own, and a transaction each phone checks 
 Built for the Solana Mobile track. Scaffolded with `npx solana-mobile@latest create` (template
 `expo-kit-wallet`).
 
+## Download
+
+**[Download the Android APK (v0.1.0)](https://github.com/Antismart/sawa/releases/download/v0.1.0/sawa-0.1.0.apk)**
+([release notes](https://github.com/Antismart/sawa/releases/tag/v0.1.0))
+
+- Runs on Solana **devnet**, with SOL and Circle devnet USDC.
+- Needs a Mobile Wallet Adapter wallet on the phone: Phantom, Solflare, or Solana Mobile's Fake Wallet
+  (`npx solana-mobile@latest device install fakewallet`).
+- Prices come from the live proxy at `https://sawa-proxy.vercel.app`; the APK contains no API key.
+- One APK for phones and emulators (arm64, armeabi-v7a, x86, x86_64).
+
 ## How it works
 
 | Step | Phone A (makes the offer)                          | Phone B (accepts)                                                     |
@@ -59,7 +70,9 @@ npm install
 npm run dev                 # http://localhost:8787, emulator sees it at http://10.0.2.2:8787
 ```
 
-Deploy: `vercel deploy` from `proxy/` with `COINGECKO_API_KEY` set in the project's environment variables.
+Deploy: `vercel deploy --prod` from `proxy/`, with `COINGECKO_API_KEY` (and `COINGECKO_PLAN`) set as
+project environment variables. The live proxy is at `https://sawa-proxy.vercel.app`
+(`/api/health`, `/api/quote`).
 
 ### 2. App
 
@@ -71,6 +84,14 @@ npm run android             # development build on the running emulator/device
 ```
 
 Install a test wallet on each emulator: `npx solana-mobile@latest device install fakewallet`.
+
+Release build (points at the live proxy, signed with your own keystore):
+
+```bash
+cd app/android
+EXPO_PUBLIC_SAWA_PROXY_URL=https://sawa-proxy.vercel.app ./gradlew assembleRelease
+apksigner sign --ks <your-release.jks> --out sawa.apk app/build/outputs/apk/release/app-release.apk
+```
 
 ### 3. Demo token on devnet
 
