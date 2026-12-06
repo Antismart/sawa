@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+app/scripts/.keys/
+app/android/
+app/ios/
+*.apk
+.vercel
