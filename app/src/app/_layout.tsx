@@ -5,7 +5,11 @@ import { Figtree_400Regular, Figtree_600SemiBold } from '@expo-google-fonts/figt
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { useFonts } from 'expo-font'
 import { Tabs } from 'expo-router/js-tabs'
+import { useStore } from '@nanostores/react'
+
 import { AppProviders } from '@/features/core/data-access/app-providers'
+import { $onboardingSeen } from '@/features/sawa/data-access/onboarding-store'
+import { SawaFeatureOnboarding } from '@/features/sawa/sawa-feature-onboarding'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 
 export default function Layout() {
@@ -19,9 +23,15 @@ export default function Layout() {
 
   return (
     <AppProviders>
-      <AppTabs />
+      <FirstLaunchGate />
     </AppProviders>
   )
+}
+
+/** The intro on first launch (or after Replay in Settings), then the app. */
+function FirstLaunchGate() {
+  const seen = useStore($onboardingSeen)
+  return seen ? <AppTabs /> : <SawaFeatureOnboarding />
 }
 
 function AppTabs() {
