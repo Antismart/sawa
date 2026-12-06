@@ -8,8 +8,9 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
-      "package": "com.anonymous.app",
-      "predictiveBackGestureEnabled": false
+      "package": "app.sawa.mobile",
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["android.permission.CAMERA"]
     },
     "experiments": {
       "reactCompiler": true,
@@ -19,7 +20,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "App",
+    "name": "Sawa",
     "orientation": "portrait",
     "plugins": [
       [
@@ -41,10 +42,18 @@
         }
       ],
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Sawa uses the camera to scan the other phone's swap code.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ]
     ],
-    "scheme": "app",
-    "slug": "app",
+    "scheme": "sawa",
+    "slug": "sawa",
     "userInterfaceStyle": "automatic",
     "web": {
       "favicon": "./assets/images/favicon.png",
