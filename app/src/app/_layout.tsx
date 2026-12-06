@@ -1,11 +1,22 @@
 import '../global.css'
 
+import { BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque'
+import { Figtree_400Regular, Figtree_600SemiBold } from '@expo-google-fonts/figtree'
 import Ionicons from '@expo/vector-icons/Ionicons'
+import { useFonts } from 'expo-font'
 import { Tabs } from 'expo-router/js-tabs'
 import { AppProviders } from '@/features/core/data-access/app-providers'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 
 export default function Layout() {
+  const [fontsLoaded] = useFonts({
+    BricolageGrotesque_700Bold,
+    BricolageGrotesque_800ExtraBold,
+    Figtree_400Regular,
+    Figtree_600SemiBold,
+  })
+  if (!fontsLoaded) return null
+
   return (
     <AppProviders>
       <AppTabs />
@@ -24,14 +35,28 @@ function AppTabs() {
         tabBarActiveTintColor: tintColor,
         tabBarHideOnKeyboard: true,
         tabBarInactiveTintColor: mutedColor,
+        tabBarLabelStyle: { fontFamily: 'Figtree_600SemiBold' },
         tabBarStyle: {
           backgroundColor,
-          borderTopColor: isDark ? '#1F2937' : '#E5E7EB',
+          borderTopColor: isDark ? '#1E2E28' : '#D5DDD8',
         },
       }}
     >
       <Tabs.Screen
-        name="(wallet)"
+        name="(sawa)"
+        options={{
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons
+              color={color as string}
+              name={focused ? 'swap-horizontal' : 'swap-horizontal-outline'}
+              size={size}
+            />
+          ),
+          title: 'Swap',
+        }}
+      />
+      <Tabs.Screen
+        name="wallet"
         options={{
           tabBarIcon: ({ color, focused, size }) => (
             <Ionicons color={color as string} name={focused ? 'wallet' : 'wallet-outline'} size={size} />
