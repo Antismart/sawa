@@ -51,7 +51,8 @@ export const DEFAULT_CLUSTERS = [
   {
     id: 'solana:localnet' as SolanaClusterId,
     label: 'Localhost',
-    url: '',
+    // solana-test-validator; on an emulator run `adb reverse tcp:8899 tcp:8899` first.
+    url: 'http://localhost:8899',
   },
   {
     id: 'solana:mainnet' as SolanaClusterId,

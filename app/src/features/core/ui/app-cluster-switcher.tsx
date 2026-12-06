@@ -30,8 +30,8 @@ export function AppClusterSwitcher({
             className={cn(
               'w-full flex-row items-center justify-between gap-3 rounded-2xl border px-4 py-3',
               isSelected
-                ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
-                : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-black',
+                ? 'border-jade bg-jade-soft dark:bg-jade-deep'
+                : 'border-ink/15 bg-ticket dark:border-ink-dark/20 dark:bg-ticket-dark',
             )}
             key={cluster.id}
             onPress={() => {
@@ -47,14 +47,14 @@ export function AppClusterSwitcher({
                 <Label
                   className={cn(
                     'text-base font-semibold',
-                    isSelected ? 'text-blue-700 dark:text-blue-300' : 'text-neutral-900 dark:text-white',
+                    isSelected ? 'text-jade-deep dark:text-ink-dark' : 'text-ink dark:text-ink-dark',
                   )}
                 >
                   {cluster.label}
                 </Label>
-                {isActive ? <Ionicons color="#22C55E" name="checkmark-circle" size={16} /> : null}
+                {isActive ? <Ionicons color="#0B7A55" name="checkmark-circle" size={16} /> : null}
               </View>
-              <Description>{cluster.url || 'No RPC URL configured.'}</Description>
+              <Description>{cluster.url || 'Add an RPC URL to use this network.'}</Description>
             </View>
             <ClusterStatusChip isActive={isActive} isEnabled={cluster.isEnabled} />
           </Pressable>

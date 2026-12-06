@@ -18,7 +18,7 @@ export function ShellUiThemeSwitcher() {
   const { activeTheme, themes } = useTheme()
 
   return (
-    <View className="flex-row rounded-2xl border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-950">
+    <View className="flex-row rounded-2xl border border-ink/15 bg-paper p-1 dark:border-ink-dark/20 dark:bg-paper-dark">
       {themes.map((theme) => {
         const isSelected = activeTheme === theme.name
 
@@ -47,7 +47,7 @@ function ThemeSwitcherItem({
   label: string
   onPress(): void
 }) {
-  const color = isSelected ? '#208AEF' : '#737373'
+  const color = isSelected ? '#0B7A55' : '#5E6E66'
 
   return (
     <Pressable
@@ -55,7 +55,7 @@ function ThemeSwitcherItem({
       accessibilityState={{ selected: isSelected }}
       className={cn(
         'min-h-16 flex-1 items-center justify-center gap-1 rounded-xl px-2 py-2',
-        isSelected ? 'bg-white dark:bg-neutral-900' : 'bg-transparent',
+        isSelected ? 'bg-ticket dark:bg-ticket-dark' : 'bg-transparent',
       )}
       onPress={onPress}
     >
@@ -63,7 +63,7 @@ function ThemeSwitcherItem({
       <Text
         className={cn(
           'text-sm font-semibold',
-          isSelected ? 'text-blue-600 dark:text-blue-300' : 'text-neutral-600 dark:text-neutral-300',
+          isSelected ? 'text-jade dark:text-ink-dark' : 'text-muted dark:text-muted-dark',
         )}
       >
         {label}

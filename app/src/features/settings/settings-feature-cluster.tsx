@@ -26,9 +26,11 @@ export function SettingsFeatureCluster() {
         <Card.Body className="gap-1">
           <View className="flex-row items-center gap-2">
             <Ionicons color={tintColor} name="server-outline" size={22} />
-            <Card.Title className="text-xl font-bold">Cluster</Card.Title>
+            <Card.Title className="text-xl font-bold">Network</Card.Title>
           </View>
-          <Card.Description className="leading-relaxed">RPC and wallet authorization target.</Card.Description>
+          <Card.Description className="leading-relaxed">
+            Which Solana network Sawa and your wallet use.
+          </Card.Description>
         </Card.Body>
         <AppClusterSwitcher
           onSelectCluster={(clusterId) => {
@@ -46,7 +48,7 @@ export function SettingsFeatureCluster() {
               <Card.Title className="text-xl font-bold">{selectedCluster.label} URL</Card.Title>
             </View>
             <Card.Description className="leading-relaxed">
-              Leave the URL empty to keep this cluster visible but disabled.
+              Leave the URL empty to keep this network listed but switched off.
             </Card.Description>
           </Card.Body>
           <Input
