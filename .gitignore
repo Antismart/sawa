@@ -7,3 +7,4 @@ app/android/
 app/ios/
 *.apk
 .vercel
+.DS_Store
