@@ -15,14 +15,20 @@ Built for the Solana Mobile track. Scaffolded with `npx solana-mobile@latest cre
 
 ## Download
 
-**[Download the Android APK (v0.1.0)](https://github.com/Antismart/sawa/releases/download/v0.1.0/sawa-0.1.0.apk)**
-([release notes](https://github.com/Antismart/sawa/releases/tag/v0.1.0))
+**[Download the Android APK (v0.1.1, 55 MB)](https://github.com/Antismart/sawa/releases/download/v0.1.1/sawa-0.1.1-arm64.apk)**
+for phones and Apple Silicon emulators
+([release notes](https://github.com/Antismart/sawa/releases/tag/v0.1.1)).
+
+On an Intel or AMD emulator, use the
+[universal APK (168 MB)](https://github.com/Antismart/sawa/releases/download/v0.1.1/sawa-0.1.1.apk) instead.
+Both are signed with the same key.
 
 - Runs on Solana **devnet**, with SOL and Circle devnet USDC.
 - Needs a Mobile Wallet Adapter wallet on the phone: Phantom, Solflare, or Solana Mobile's Fake Wallet
   (`npx solana-mobile@latest device install fakewallet`).
 - Prices come from the live proxy at `https://sawa-proxy.vercel.app`; the APK contains no API key.
-- One APK for phones and emulators (arm64, armeabi-v7a, x86, x86_64).
+- The universal APK is larger because it carries native code for all four CPU types (arm64, armeabi-v7a,
+  x86, x86_64); a phone only uses one.
 
 ## How it works
 
