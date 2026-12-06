@@ -1,11 +1,9 @@
-import Ionicons from '@expo/vector-icons/Ionicons'
 import type { Account, useMobileWallet } from '@wallet-ui/react-native-kit'
-import { Link } from 'expo-router'
-import { Button } from 'heroui-native/button'
+import { router } from 'expo-router'
 import { View } from 'react-native'
 
+import { SawaButton } from '@/features/sawa/ui/button'
 import { SawaTokenBalances } from '@/features/sawa/ui/token-balances'
-import { useTheme } from '@/features/shell/data-access/use-theme'
 import { WalletFeatureAccount } from '@/features/wallet/wallet-feature-account'
 import { WalletFeatureBalance } from '@/features/wallet/wallet-feature-balance'
 
@@ -16,21 +14,14 @@ export function WalletFeatureConnected({
   account: Account
   wallet: ReturnType<typeof useMobileWallet>
 }) {
-  const { tintColor } = useTheme()
-
   return (
     <View className="gap-6">
       <WalletFeatureAccount account={account} disconnect={wallet.disconnect} />
       <WalletFeatureBalance account={account} />
       <SawaTokenBalances owner={account.address} />
-      <Link asChild href="/wallet/activity">
-        <Button variant="outline">
-          <View className="flex-row items-center justify-center gap-2">
-            <Ionicons color={tintColor} name="time-outline" size={18} />
-            <Button.Label>Activity</Button.Label>
-          </View>
-        </Button>
-      </Link>
+      <SawaButton icon="time-outline" onPress={() => router.push('/wallet/activity')} variant="secondary">
+        Activity
+      </SawaButton>
     </View>
   )
 }

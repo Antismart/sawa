@@ -64,7 +64,7 @@ export function SettingsFeatureCluster() {
             placeholder="RPC URL"
             value={url}
           />
-          {status ? <Text className="text-sm text-neutral-600 dark:text-neutral-300">{status}</Text> : null}
+          {status ? <Text className="text-sm text-muted dark:text-muted-dark">{status}</Text> : null}
           <View className="gap-3">
             <Button
               variant="outline"
@@ -92,7 +92,7 @@ export function SettingsFeatureCluster() {
                 setStatus('Cluster settings reset to default.')
               }}
             >
-              Reset to Default
+              Reset to default
             </Button>
           </View>
         </Card>

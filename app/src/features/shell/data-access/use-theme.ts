@@ -61,7 +61,7 @@ export function useTheme(): UseThemeResult {
     backgroundColor,
     foregroundColor,
     iconColor: { default: mutedColor, selected: ACTIVE_TINT },
-    indicatorColor: isLight ? '#E6F4FE' : '#102A43',
+    indicatorColor: isLight ? '#DCEFE6' : '#0D3A2B',
     isDark,
     isLight,
     mutedColor,

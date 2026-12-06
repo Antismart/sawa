@@ -9,7 +9,7 @@ export function ToolsFeatureSignAndSendTransaction(props: UseWalletSignAndSendTr
 
   return (
     <ToolsUiActionCard
-      actionLabel="Sign and Send Transaction"
+      actionLabel="Sign and send a transaction"
       defaultText="Hello Solana!"
       description="Create a memo transaction and submit it through the wallet."
       isLoading={isPending}
@@ -22,7 +22,7 @@ export function ToolsFeatureSignAndSendTransaction(props: UseWalletSignAndSendTr
           title: 'Transaction sent',
         }
       }}
-      title="Sign and Send Transaction"
+      title="Sign and send a transaction"
     />
   )
 }

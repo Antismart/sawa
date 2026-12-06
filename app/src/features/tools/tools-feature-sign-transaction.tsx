@@ -20,7 +20,7 @@ export function ToolsFeatureSignTransaction({
 
   return (
     <ToolsUiActionCard
-      actionLabel="Sign Transaction"
+      actionLabel="Sign a transaction"
       defaultText="Hello Solana!"
       description="Create a memo transaction and request a wallet signature."
       isLoading={isPending}
@@ -33,7 +33,7 @@ export function ToolsFeatureSignTransaction({
           title: 'Transaction signed',
         }
       }}
-      title="Sign Transaction"
+      title="Sign a transaction"
     />
   )
 }

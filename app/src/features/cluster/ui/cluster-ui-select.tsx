@@ -62,7 +62,7 @@ export function ClusterUiSelect({
           <Select.Item label="Cluster settings" value={CLUSTER_SETTINGS_VALUE}>
             <View className="flex-1 gap-1">
               <Select.ItemLabel />
-              <Select.ItemDescription>Manage clusters in Settings</Select.ItemDescription>
+              <Select.ItemDescription>Manage networks in Settings</Select.ItemDescription>
             </View>
           </Select.Item>
         </Select.Content>

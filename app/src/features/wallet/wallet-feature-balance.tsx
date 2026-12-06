@@ -47,11 +47,9 @@ export function WalletFeatureBalance({ account }: { account: Account }) {
           </View>
         </View>
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-neutral-900 text-right dark:text-white">{balanceText}</Text>
+          <Text className="text-2xl font-bold text-ink text-right dark:text-ink-dark">{balanceText}</Text>
           {isStale ? (
-            <Text className="text-right text-sm text-neutral-500 dark:text-neutral-400">
-              Last known value; refresh failed
-            </Text>
+            <Text className="text-right text-sm text-muted dark:text-muted-dark">Last known value; refresh failed</Text>
           ) : null}
         </View>
         {balance.isError ? (

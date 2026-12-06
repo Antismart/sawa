@@ -99,11 +99,7 @@ export function WalletFeatureActivity() {
 
   return (
     <ShellUiPage>
-      {account ? (
-        <WalletFeatureActivityList account={account} />
-      ) : (
-        <WalletUiConnectButton connect={connect}>Connect Wallet</WalletUiConnectButton>
-      )}
+      {account ? <WalletFeatureActivityList account={account} /> : <WalletUiConnectButton connect={connect} />}
     </ShellUiPage>
   )
 }
@@ -149,19 +145,19 @@ function WalletFeatureActivityList({ account }: { account: Account }) {
       </Card>
 
       {activity.isLoading ? (
-        <Text className="text-sm text-neutral-600 dark:text-neutral-300">Loading activity...</Text>
+        <Text className="text-sm text-muted dark:text-muted-dark">Loading activity...</Text>
       ) : transactions === undefined ? (
         // Without this branch a failed read falls through to the empty state and claims there is
         // no activity, which is indistinguishable from a genuinely empty history.
-        <Text className="text-sm text-neutral-600 dark:text-neutral-300">Unable to load activity.</Text>
+        <Text className="text-sm text-muted dark:text-muted-dark">Unable to load activity.</Text>
       ) : groups.length ? (
         <View className="gap-5">
           {isStale ? (
-            <Text className="text-sm text-neutral-500 dark:text-neutral-400">Last known activity; refresh failed</Text>
+            <Text className="text-sm text-muted dark:text-muted-dark">Last known activity; refresh failed</Text>
           ) : null}
           {groups.map((group) => (
             <View className="gap-3" key={group.dateKey}>
-              <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">{group.title}</Text>
+              <Text className="text-sm font-semibold text-muted dark:text-muted-dark">{group.title}</Text>
               <Card className="w-full gap-3 p-4">
                 <Card.Body className="gap-4">
                   {group.transactions.map((transaction) => {
@@ -196,10 +192,10 @@ function WalletFeatureActivityList({ account }: { account: Account }) {
                           </Chip>
                         </View>
                         <View className="flex-row items-center justify-between gap-3">
-                          <Text className="flex-1 text-sm text-neutral-600 dark:text-neutral-300">
+                          <Text className="flex-1 text-sm text-muted dark:text-muted-dark">
                             Slot {transaction.slot.toLocaleString()}
                           </Text>
-                          <Text className="text-right text-sm text-neutral-600 dark:text-neutral-300">
+                          <Text className="text-right text-sm text-muted dark:text-muted-dark">
                             {formatTime(transaction.blockTime)}
                           </Text>
                         </View>
@@ -212,7 +208,7 @@ function WalletFeatureActivityList({ account }: { account: Account }) {
           ))}
         </View>
       ) : (
-        <Text className="text-sm text-neutral-600 dark:text-neutral-300">No recent activity found.</Text>
+        <Text className="text-sm text-muted dark:text-muted-dark">No recent activity found.</Text>
       )}
     </View>
   )

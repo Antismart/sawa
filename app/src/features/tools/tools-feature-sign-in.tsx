@@ -17,7 +17,7 @@ export function ToolsFeatureSignIn({
 
   return (
     <ToolsUiActionCard
-      actionLabel="Sign In"
+      actionLabel="Sign in with Solana"
       defaultText="We hope you enjoy your stay!"
       description="Create and sign a Solana Sign-In payload."
       isLoading={isPending}
@@ -30,7 +30,7 @@ export function ToolsFeatureSignIn({
           title: 'Signed in',
         }
       }}
-      title="Sign In"
+      title="Sign in with Solana"
     />
   )
 }

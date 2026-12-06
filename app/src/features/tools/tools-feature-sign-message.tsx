@@ -15,7 +15,7 @@ export function ToolsFeatureSignMessage({
 
   return (
     <ToolsUiActionCard
-      actionLabel="Sign Message"
+      actionLabel="Sign a message"
       defaultText="Hello Solana!"
       description="Sign a message payload with the connected account."
       isLoading={isPending}
@@ -28,7 +28,7 @@ export function ToolsFeatureSignMessage({
           title: 'Message signed',
         }
       }}
-      title="Sign Message"
+      title="Sign a message"
     />
   )
 }

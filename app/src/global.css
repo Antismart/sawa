@@ -31,3 +31,86 @@
   --font-body: 'Figtree_400Regular';
   --font-body-medium: 'Figtree_600SemiBold';
 }
+
+/*
+ * HeroUI Native theme, mapped onto the Sawa palette so the template's library components
+ * (buttons, cards, chips, alerts, fields, focus rings) carry the brand instead of the library's blue.
+ */
+@layer theme {
+  :root {
+    @variant light {
+      --background: #e9eeea;
+      --foreground: #10231c;
+      --surface: #ffffff;
+      --surface-foreground: #10231c;
+      --surface-secondary: #f1f5f2;
+      --surface-secondary-foreground: #10231c;
+      --surface-tertiary: #e4ebe6;
+      --surface-tertiary-foreground: #10231c;
+      --overlay: #ffffff;
+      --overlay-foreground: #10231c;
+      --muted: #5e6e66;
+      --default: #dde6e0;
+      --default-foreground: #10231c;
+      --accent: #0b7a55;
+      --accent-foreground: #ffffff;
+      --field-background: #ffffff;
+      --field-foreground: #10231c;
+      --success: #0b7a55;
+      --success-foreground: #ffffff;
+      --warning: #f0b429;
+      --warning-foreground: #10231c;
+      --danger: #a3261b;
+      --danger-foreground: #ffffff;
+      --segment: #ffffff;
+      --segment-foreground: #10231c;
+      --border: #d5ddd8;
+      --separator: #b9c5be;
+      --focus: #0b7a55;
+    }
+
+    @variant dark {
+      --background: #0c1512;
+      --foreground: #e6efea;
+      --surface: #15221d;
+      --surface-foreground: #e6efea;
+      --surface-secondary: #1b2a24;
+      --surface-secondary-foreground: #e6efea;
+      --surface-tertiary: #22332c;
+      --surface-tertiary-foreground: #e6efea;
+      --overlay: #15221d;
+      --overlay-foreground: #e6efea;
+      --muted: #93a59c;
+      --default: #22332c;
+      --default-foreground: #e6efea;
+      --accent: #0b7a55;
+      --accent-foreground: #ffffff;
+      --field-background: #15221d;
+      --field-foreground: #e6efea;
+      --success: #5fd3a6;
+      --success-foreground: #0c1512;
+      --warning: #f0b429;
+      --warning-foreground: #10231c;
+      --danger: #f2837a;
+      --danger-foreground: #0c1512;
+      --segment: #15221d;
+      --segment-foreground: #e6efea;
+      --border: #22332c;
+      --separator: #2f443b;
+      --focus: #5fd3a6;
+    }
+  }
+}
+
+/*
+ * The library and template screens set only a font weight. Give those weights Sawa's body face,
+ * so library titles and button labels match the rest of the app. Sawa's own components name
+ * their font explicitly (font-display, font-body-medium) and are unaffected.
+ */
+@layer utilities {
+  .font-medium,
+  .font-semibold,
+  .font-bold {
+    font-family: 'Figtree_600SemiBold';
+  }
+}

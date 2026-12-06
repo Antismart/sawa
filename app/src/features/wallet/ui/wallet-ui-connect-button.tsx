@@ -1,7 +1,8 @@
-import { Button, type ButtonRootProps } from 'heroui-native/button'
+import type { ButtonRootProps } from 'heroui-native/button'
 import { useToast } from 'heroui-native/toast'
 import type { PropsWithChildren } from 'react'
 
+import { SawaButton } from '@/features/sawa/ui/button'
 import { formatError } from '@/features/wallet/util/format-error'
 
 const WALLET_CONNECT_TOAST_ID = 'wallet-connect-error'
@@ -39,9 +40,8 @@ function isWalletConnectionCanceled(error: unknown) {
 }
 
 export function WalletUiConnectButton({
-  children = 'Connect Wallet',
+  children = 'Connect wallet',
   connect,
-  size,
 }: PropsWithChildren<{ connect: () => Promise<unknown>; size?: ButtonRootProps['size'] }>) {
   const { toast } = useToast()
 
@@ -71,8 +71,8 @@ export function WalletUiConnectButton({
   }
 
   return (
-    <Button size={size} onPress={() => void handleConnect()}>
+    <SawaButton icon="wallet-outline" onPress={() => void handleConnect()}>
       {children}
-    </Button>
+    </SawaButton>
   )
 }
