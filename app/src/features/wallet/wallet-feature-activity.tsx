@@ -161,9 +161,7 @@ function WalletFeatureActivityList({ account }: { account: Account }) {
           ) : null}
           {groups.map((group) => (
             <View className="gap-3" key={group.dateKey}>
-              <Text className="text-sm font-semibold uppercase text-neutral-500 dark:text-neutral-400">
-                {group.title}
-              </Text>
+              <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">{group.title}</Text>
               <Card className="w-full gap-3 p-4">
                 <Card.Body className="gap-4">
                   {group.transactions.map((transaction) => {
@@ -187,7 +185,7 @@ function WalletFeatureActivityList({ account }: { account: Account }) {
                               accessibilityRole="link"
                               onPress={() => void Linking.openURL(explorerUrl)}
                             >
-                              <Text className="font-mono text-base font-semibold text-blue-600 underline dark:text-blue-400">
+                              <Text className="font-mono text-base font-semibold text-jade underline dark:text-[#5FD3A6]">
                                 {ellipsify(transaction.signature)}
                               </Text>
                             </Pressable>

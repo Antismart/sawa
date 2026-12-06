@@ -17,6 +17,9 @@ import {
   TransactionSendingSigner,
 } from '@solana/kit'
 import { getAddMemoInstruction } from '@solana-program/memo'
+
+// The SPL Memo program deployed on every cluster, local validators included.
+import { MEMO_PROGRAM_ADDRESS } from '@/features/sawa/core/swap-transaction'
 import { assertCanPayTransactionFee } from './assert-can-pay-transaction-fee'
 
 export async function executeWalletSignAndSendTransaction({
@@ -40,7 +43,10 @@ export async function executeWalletSignAndSendTransaction({
     (transactionMessage) => setTransactionMessageFeePayerSigner(transactionSigner, transactionMessage),
     (transactionMessage) => setTransactionMessageLifetimeUsingBlockhash(latestBlockhash, transactionMessage),
     (transactionMessage) =>
-      appendTransactionMessageInstruction(getAddMemoInstruction({ memo: text }), transactionMessage),
+      appendTransactionMessageInstruction(
+        getAddMemoInstruction({ memo: text }, { programAddress: MEMO_PROGRAM_ADDRESS }),
+        transactionMessage,
+      ),
   )
 
   assertIsTransactionMessageWithSingleSendingSigner(message)

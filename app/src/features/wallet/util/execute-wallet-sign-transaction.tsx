@@ -19,6 +19,9 @@ import {
   type TransactionMessageBytesBase64,
 } from '@solana/kit'
 import { getAddMemoInstruction } from '@solana-program/memo'
+
+// The SPL Memo program deployed on every cluster, local validators included.
+import { MEMO_PROGRAM_ADDRESS } from '@/features/sawa/core/swap-transaction'
 import { assertCanPayTransactionFee } from './assert-can-pay-transaction-fee'
 
 export async function executeWalletSignTransaction({
@@ -39,7 +42,10 @@ export async function executeWalletSignTransaction({
     (transactionMessage) => setTransactionMessageFeePayer(feePayer, transactionMessage),
     (transactionMessage) => setTransactionMessageLifetimeUsingBlockhash(latestBlockhash, transactionMessage),
     (transactionMessage) =>
-      appendTransactionMessageInstruction(getAddMemoInstruction({ memo: text }), transactionMessage),
+      appendTransactionMessageInstruction(
+        getAddMemoInstruction({ memo: text }, { programAddress: MEMO_PROGRAM_ADDRESS }),
+        transactionMessage,
+      ),
   )
   const encodedMessage = getCompiledTransactionMessageEncoder().encode(compileTransactionMessage(message))
   const [{ value: balance }, { value: fee }] = await Promise.all([
