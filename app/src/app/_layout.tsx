@@ -4,15 +4,24 @@ import { BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from '@ex
 import { Figtree_400Regular, Figtree_600SemiBold } from '@expo-google-fonts/figtree'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { useFonts } from 'expo-font'
+import * as SplashScreen from 'expo-splash-screen'
+import { useCallback, useState } from 'react'
+import { View } from 'react-native'
 import { Tabs } from 'expo-router/js-tabs'
 import { useStore } from '@nanostores/react'
 
 import { AppProviders } from '@/features/core/data-access/app-providers'
 import { $onboardingSeen } from '@/features/sawa/data-access/onboarding-store'
 import { SawaFeatureOnboarding } from '@/features/sawa/sawa-feature-onboarding'
+import { SawaLaunchAnimation } from '@/features/sawa/sawa-launch-animation'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 
+// Keep the native splash up until the launch animation has drawn its first frame over it.
+void SplashScreen.preventAutoHideAsync().catch(() => undefined)
+
 export default function Layout() {
+  const [launching, setLaunching] = useState(true)
+  const endLaunch = useCallback(() => setLaunching(false), [])
   const [fontsLoaded] = useFonts({
     BricolageGrotesque_700Bold,
     BricolageGrotesque_800ExtraBold,
@@ -22,9 +31,12 @@ export default function Layout() {
   if (!fontsLoaded) return null
 
   return (
-    <AppProviders>
-      <FirstLaunchGate />
-    </AppProviders>
+    <View style={{ flex: 1 }}>
+      <AppProviders>
+        <FirstLaunchGate />
+      </AppProviders>
+      {launching ? <SawaLaunchAnimation onDone={endLaunch} /> : null}
+    </View>
   )
 }
 
