@@ -22,12 +22,12 @@ Built for the Solana Mobile track. Scaffolded with `npx solana-mobile@latest cre
 
 ## Download
 
-**[Download the Android APK (v0.1.1, 55 MB)](https://github.com/Antismart/sawa/releases/download/v0.1.1/sawa-0.1.1-arm64.apk)**
+**[Download the Android APK (v0.1.2, 55 MB)](https://github.com/Antismart/sawa/releases/download/v0.1.2/sawa-0.1.2-arm64.apk)**
 for phones and Apple Silicon emulators
-([release notes](https://github.com/Antismart/sawa/releases/tag/v0.1.1)).
+([release notes](https://github.com/Antismart/sawa/releases/tag/v0.1.2)).
 
 On an Intel or AMD emulator, use the
-[universal APK (168 MB)](https://github.com/Antismart/sawa/releases/download/v0.1.1/sawa-0.1.1.apk) instead.
+[universal APK (167 MB)](https://github.com/Antismart/sawa/releases/download/v0.1.2/sawa-0.1.2.apk) instead.
 Both are signed with the same key.
 
 - Runs on Solana **devnet**, with SOL and Circle devnet USDC.
