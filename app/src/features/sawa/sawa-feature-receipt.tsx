@@ -14,6 +14,7 @@ import Animated, {
 import { $lastReceipt } from '@/features/sawa/data-access/sawa-store'
 import { SawaButton } from '@/features/sawa/ui/button'
 import { fmtAmount, fmtFiat, fmtTime, shortAddress } from '@/features/sawa/ui/format'
+import { haptics } from '@/features/sawa/ui/haptics'
 import { rateText } from '@/features/sawa/ui/rate-card'
 import { SawaTicket, TicketAmount, TicketHalf, TicketRate, TicketRow, TicketSeam } from '@/features/sawa/ui/ticket'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
@@ -29,7 +30,16 @@ export function SawaFeatureReceipt() {
   const got = maker ? { amount: r.getAmount, symbol: r.getSymbol } : { amount: r.giveAmount, symbol: r.giveSymbol }
 
   return (
-    <ShellUiPage>
+    <ShellUiPage
+      footer={
+        <>
+          <SawaButton onPress={() => router.dismissTo('/')}>Done</SawaButton>
+          <SawaButton icon="open-outline" onPress={() => void Linking.openURL(url)} variant="quiet">
+            View on Solana Explorer
+          </SawaButton>
+        </>
+      }
+    >
       <SawaTicket>
         <TicketHalf>
           <View className="flex-row items-start justify-between">
@@ -51,12 +61,6 @@ export function SawaFeatureReceipt() {
           </Text>
         </TicketHalf>
       </SawaTicket>
-      <View className="gap-2 pb-6">
-        <SawaButton onPress={() => router.dismissTo('/')}>Done</SawaButton>
-        <SawaButton icon="open-outline" onPress={() => void Linking.openURL(url)} variant="quiet">
-          View on Solana Explorer
-        </SawaButton>
-      </View>
     </ShellUiPage>
   )
 }
@@ -67,9 +71,12 @@ function SettledStamp() {
   const scale = useSharedValue(reduced ? 1 : 1.8)
   const opacity = useSharedValue(reduced ? 1 : 0)
   useEffect(() => {
-    if (reduced) return
+    // The thump of the stamp, felt as well as seen; it lands with the spring.
+    const thump = setTimeout(haptics.success, reduced ? 0 : 300)
+    if (reduced) return () => clearTimeout(thump)
     opacity.value = withDelay(250, withTiming(1, { duration: 120 }))
     scale.value = withDelay(250, withSpring(1, { damping: 11, stiffness: 220 }))
+    return () => clearTimeout(thump)
   }, [opacity, reduced, scale])
   const style = useAnimatedStyle(() => ({
     opacity: opacity.value,

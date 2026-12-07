@@ -7,6 +7,7 @@ import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 import { useCallback, useState } from 'react'
 import { View } from 'react-native'
+import { useSegments } from 'expo-router'
 import { Tabs } from 'expo-router/js-tabs'
 import { useStore } from '@nanostores/react'
 
@@ -14,6 +15,7 @@ import { AppProviders } from '@/features/core/data-access/app-providers'
 import { $onboardingSeen } from '@/features/sawa/data-access/onboarding-store'
 import { SawaFeatureOnboarding } from '@/features/sawa/sawa-feature-onboarding'
 import { SawaLaunchAnimation } from '@/features/sawa/sawa-launch-animation'
+import { haptics } from '@/features/sawa/ui/haptics'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 
 // Keep the native splash up until the launch animation has drawn its first frame over it.
@@ -48,9 +50,14 @@ function FirstLaunchGate() {
 
 function AppTabs() {
   const { backgroundColor, isDark, mutedColor, tintColor } = useTheme()
+  const segments = useSegments() as string[]
+  // Inside a swap (offer, scan, accept, confirm, receipt) the flow gets the whole screen, like any
+  // checkout: the tab bar would only invite leaving halfway through.
+  const inSwapFlow = segments[0] === '(sawa)' && segments.length > 1
 
   return (
     <Tabs
+      screenListeners={{ tabPress: () => haptics.select() }}
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor },
@@ -61,6 +68,7 @@ function AppTabs() {
         tabBarStyle: {
           backgroundColor,
           borderTopColor: isDark ? '#1E2E28' : '#D5DDD8',
+          display: inSwapFlow ? 'none' : 'flex',
         },
       }}
     >

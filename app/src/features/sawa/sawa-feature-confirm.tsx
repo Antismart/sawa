@@ -24,6 +24,7 @@ import { symbolFor } from '@/features/sawa/tokens'
 import { SawaButton } from '@/features/sawa/ui/button'
 import { SawaCountdown } from '@/features/sawa/ui/countdown'
 import { fmtAmount, fmtFiat, shortAddress } from '@/features/sawa/ui/format'
+import { haptics } from '@/features/sawa/ui/haptics'
 import { SawaNote } from '@/features/sawa/ui/note'
 import { SawaSteps } from '@/features/sawa/ui/steps'
 import { rateText } from '@/features/sawa/ui/rate-card'
@@ -111,7 +112,10 @@ export function SawaFeatureConfirm({ payload }: { payload: string }) {
       $myOffer.set(null)
       $myOfferLabel.set(null)
     },
-    onError: () => setPhase(null),
+    onError: (error) => {
+      setPhase(null)
+      if (!isWalletCancel(error)) haptics.error()
+    },
   })
 
   if (check.isPending) {
@@ -133,19 +137,24 @@ export function SawaFeatureConfirm({ payload }: { payload: string }) {
   if (check.error || check.data!.problems.length > 0) {
     const problems = check.error ? [formatError(check.error)] : check.data!.problems
     return (
-      <ShellUiPage>
+      <ShellUiPage
+        footer={
+          <>
+            <SawaButton icon="scan-outline" onPress={scanAgain}>
+              Scan their new code
+            </SawaButton>
+            <SawaButton onPress={() => router.dismissTo('/offer')} variant="quiet">
+              Back to your offer
+            </SawaButton>
+          </>
+        }
+      >
         <SawaNote title="Sawa won't sign this" tone="bad">
           {problems.map((p) => `• ${p}`).join('\n')}
         </SawaNote>
         <Text className="font-body text-[15px] leading-5 text-muted dark:text-muted-dark">
           Nothing was signed or sent. Ask them to scan the offer on your screen and sign again.
         </Text>
-        <SawaButton icon="scan-outline" onPress={scanAgain}>
-          Scan their new code
-        </SawaButton>
-        <SawaButton onPress={() => router.dismissTo('/offer')} variant="quiet">
-          Back to your offer
-        </SawaButton>
       </ShellUiPage>
     )
   }
@@ -158,7 +167,19 @@ export function SawaFeatureConfirm({ payload }: { payload: string }) {
   const blocked = !!shortBy || !!failure || expiry.expired
 
   return (
-    <ShellUiPage>
+    <ShellUiPage
+      footer={
+        expiry.expired && !sending ? (
+          <SawaButton icon="scan-outline" onPress={scanAgain}>
+            Scan their new code
+          </SawaButton>
+        ) : (
+          <SawaButton disabled={blocked || sending} icon="paper-plane-outline" onPress={() => send.mutate()}>
+            {sending ? 'Sending…' : 'Sign and send'}
+          </SawaButton>
+        )
+      }
+    >
       <SawaTicket>
         <TicketHalf>
           <TicketAmount
@@ -226,18 +247,6 @@ export function SawaFeatureConfirm({ payload }: { payload: string }) {
           ) : null}
         </>
       )}
-
-      <View className="pb-6">
-        {expiry.expired && !sending ? (
-          <SawaButton icon="scan-outline" onPress={scanAgain}>
-            Scan their new code
-          </SawaButton>
-        ) : (
-          <SawaButton disabled={blocked || sending} icon="paper-plane-outline" onPress={() => send.mutate()}>
-            {sending ? 'Sending…' : 'Sign and send'}
-          </SawaButton>
-        )}
-      </View>
     </ShellUiPage>
   )
 }

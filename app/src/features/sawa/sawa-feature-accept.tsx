@@ -24,6 +24,7 @@ import { priceMintFor, symbolFor } from '@/features/sawa/tokens'
 import { driftPct, fmtAmount, fmtFiat, shortAddress } from '@/features/sawa/ui/format'
 import { SawaButton } from '@/features/sawa/ui/button'
 import { SawaCountdown } from '@/features/sawa/ui/countdown'
+import { haptics } from '@/features/sawa/ui/haptics'
 import { SawaNote } from '@/features/sawa/ui/note'
 import { SawaQrDisplay } from '@/features/sawa/ui/qr-display'
 import { rateText, SawaAttribution, SawaDexNote, SawaDriftNote } from '@/features/sawa/ui/rate-card'
@@ -105,7 +106,11 @@ export function SawaFeatureAccept({ payload }: { payload: string }) {
         qr: encodeSwapForQr(signed, blockhash.lastValidBlockHeight),
       }
     },
+    onError: (error) => {
+      if (!isWalletCancel(error)) haptics.error()
+    },
     onSettled: () => setPhase(null),
+    onSuccess: () => haptics.success(),
   })
 
   const expiry = useExpiry(client, sign.data?.lastValidBlockHeight)
@@ -183,7 +188,13 @@ export function SawaFeatureAccept({ payload }: { payload: string }) {
   const signError = sign.error
   if (sign.data) {
     return (
-      <ShellUiPage>
+      <ShellUiPage
+        footer={
+          <SawaButton onPress={() => router.back()} variant="quiet">
+            Cancel
+          </SawaButton>
+        }
+      >
         <SawaTicket>
           <TicketHalf>
             {expiry.expired ? (
@@ -237,9 +248,6 @@ export function SawaFeatureAccept({ payload }: { payload: string }) {
             )}
           </TicketHalf>
         </SawaTicket>
-        <SawaButton onPress={() => router.back()} variant="quiet">
-          Cancel
-        </SawaButton>
       </ShellUiPage>
     )
   }
@@ -254,7 +262,23 @@ export function SawaFeatureAccept({ payload }: { payload: string }) {
   const cancelled = sign.isError && isWalletCancel(sign.error)
 
   return (
-    <ShellUiPage>
+    <ShellUiPage
+      footer={
+        <>
+          <SawaButton disabled={blocked} icon="finger-print" onPress={() => sign.mutate()}>
+            {phase === 'checking'
+              ? 'Checking the swap…'
+              : phase === 'wallet'
+                ? 'Approve in your wallet…'
+                : 'Sign with wallet'}
+          </SawaButton>
+          <SawaButton onPress={() => router.back()} variant="quiet">
+            Decline
+          </SawaButton>
+        </>
+      }
+      onRefresh={() => Promise.all([quote.refetch(), balances.refetch()])}
+    >
       <SawaTicket>
         <TicketHalf>
           <TicketAmount
@@ -314,36 +338,27 @@ export function SawaFeatureAccept({ payload }: { payload: string }) {
         </SawaNote>
       ) : null}
 
-      <View className="gap-3 pb-6">
+      {getAmount !== undefined ? (
         <Text className="font-body text-[15px] leading-5 text-muted dark:text-muted-dark">
-          {getAmount !== undefined
-            ? `You sign first. Nothing moves until they check it and sign too, and then both transfers happen in one go.`
-            : ''}
+          You sign first. Nothing moves until they check it and sign too, and then both transfers happen in one go.
         </Text>
-        <SawaButton disabled={blocked} icon="finger-print" onPress={() => sign.mutate()}>
-          {phase === 'checking'
-            ? 'Checking the swap…'
-            : phase === 'wallet'
-              ? 'Approve in your wallet…'
-              : 'Sign with wallet'}
-        </SawaButton>
-        <SawaButton onPress={() => router.back()} variant="quiet">
-          Decline
-        </SawaButton>
-      </View>
+      ) : null}
     </ShellUiPage>
   )
 }
 
 function Problem({ text, title }: { text: string; title: string }) {
   return (
-    <ShellUiPage>
+    <ShellUiPage
+      footer={
+        <SawaButton onPress={() => router.back()} variant="secondary">
+          Back
+        </SawaButton>
+      }
+    >
       <SawaNote title={title} tone="bad">
         {text}
       </SawaNote>
-      <SawaButton onPress={() => router.back()} variant="secondary">
-        Back
-      </SawaButton>
     </ShellUiPage>
   )
 }

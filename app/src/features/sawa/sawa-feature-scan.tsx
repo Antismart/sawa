@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { SAWA_OFFER_PREFIX } from '@/features/sawa/core/chain'
 import { SAWA_TX_PREFIX } from '@/features/sawa/core/swap-transaction'
 import { SawaButton } from '@/features/sawa/ui/button'
+import { haptics } from '@/features/sawa/ui/haptics'
 import { SawaNote } from '@/features/sawa/ui/note'
 import { SawaQrScanner } from '@/features/sawa/ui/qr-scanner'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
@@ -16,6 +17,7 @@ export function SawaFeatureScan({ mode }: { mode: 'offer' | 'tx' }) {
 
   function handle(data: string) {
     if (!data.startsWith(prefix)) {
+      haptics.warning()
       setError(
         mode === 'offer'
           ? "That code isn't a Sawa offer. Ask them to open Make an offer."
@@ -27,19 +29,22 @@ export function SawaFeatureScan({ mode }: { mode: 'offer' | 'tx' }) {
   }
 
   return (
-    <ShellUiPage>
+    <ShellUiPage
+      footer={
+        <SawaButton
+          icon="clipboard-outline"
+          onPress={async () => handle((await Clipboard.getStringAsync()).trim())}
+          variant="quiet"
+        >
+          Paste a copied code
+        </SawaButton>
+      }
+    >
       <SawaQrScanner
         hint={mode === 'offer' ? 'Point at the offer code on their phone' : 'Point at the signed code on their phone'}
         onScan={handle}
       />
       {error ? <SawaNote title={error} tone="bad" /> : null}
-      <SawaButton
-        icon="clipboard-outline"
-        onPress={async () => handle((await Clipboard.getStringAsync()).trim())}
-        variant="quiet"
-      >
-        Paste a copied code
-      </SawaButton>
     </ShellUiPage>
   )
 }

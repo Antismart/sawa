@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { router } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { Pressable, Text, TextInput, View } from 'react-native'
 
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { fromBaseUnits, toBaseUnits } from '@/features/sawa/core/amount'
@@ -16,6 +16,7 @@ import { FIATS, tokensForCluster } from '@/features/sawa/tokens'
 import { SawaButton } from '@/features/sawa/ui/button'
 import { SawaChips } from '@/features/sawa/ui/chips'
 import { fmtAmount, fmtFiat } from '@/features/sawa/ui/format'
+import { haptics } from '@/features/sawa/ui/haptics'
 import { SawaNote } from '@/features/sawa/ui/note'
 import { SawaQrDisplay } from '@/features/sawa/ui/qr-display'
 import { rateText, SawaAttribution, SawaDexNote } from '@/features/sawa/ui/rate-card'
@@ -37,6 +38,7 @@ export function SawaFeatureOffer() {
   const [giveMint, setGiveMint] = useState<string>(tokens[0].mint)
   const [getMint, setGetMint] = useState<string>(tokens.find((t) => t.mint !== tokens[0].mint)!.mint)
   const [amountText, setAmountText] = useState('')
+  const [amountWidth, setAmountWidth] = useState<number | null>(null)
   const giveAmount = Number(amountText) || 0
 
   /** Picking the token you wanted as the one you give swaps the two, instead of leaving "You want" empty. */
@@ -91,9 +93,9 @@ export function SawaFeatureOffer() {
         v: 1,
       }
       const label = {
-        get: fromBaseUnits(BigInt(offer.getAmount), getAsset.decimals),
+        get: fmtAmount(Number(fromBaseUnits(BigInt(offer.getAmount), getAsset.decimals))),
         getSymbol: get.symbol,
-        give: fromBaseUnits(BigInt(offer.giveAmount), giveAsset.decimals),
+        give: fmtAmount(Number(fromBaseUnits(BigInt(offer.giveAmount), giveAsset.decimals))),
         giveSymbol: give.symbol,
       }
       return { label, offer }
@@ -106,7 +108,24 @@ export function SawaFeatureOffer() {
 
   if (myOffer && myOffer.maker === account?.address) {
     return (
-      <ShellUiPage>
+      <ShellUiPage
+        footer={
+          <>
+            <SawaButton icon="scan-outline" onPress={() => router.push({ params: { mode: 'tx' }, pathname: '/scan' })}>
+              Scan their signed code
+            </SawaButton>
+            <SawaButton
+              onPress={() => {
+                $myOffer.set(null)
+                $myOfferLabel.set(null)
+              }}
+              variant="quiet"
+            >
+              Change offer
+            </SawaButton>
+          </>
+        }
+      >
         <SawaTicket>
           <TicketHalf>
             <SawaQrDisplay
@@ -139,20 +158,6 @@ export function SawaFeatureOffer() {
             </Text>
           </TicketHalf>
         </SawaTicket>
-        <View className="gap-2 pb-6">
-          <SawaButton icon="scan-outline" onPress={() => router.push({ params: { mode: 'tx' }, pathname: '/scan' })}>
-            Scan their signed code
-          </SawaButton>
-          <SawaButton
-            onPress={() => {
-              $myOffer.set(null)
-              $myOfferLabel.set(null)
-            }}
-            variant="quiet"
-          >
-            Change offer
-          </SawaButton>
-        </View>
       </ShellUiPage>
     )
   }
@@ -161,20 +166,46 @@ export function SawaFeatureOffer() {
   const q = quote.data
 
   return (
-    <ShellUiPage>
+    <ShellUiPage
+      footer={
+        <SawaButton
+          disabled={!q || tooMuch || makeOffer.isPending}
+          icon="qr-code-outline"
+          onPress={() => makeOffer.mutate()}
+        >
+          {makeOffer.isPending ? 'Preparing…' : 'Show offer code'}
+        </SawaButton>
+      }
+      onRefresh={() => Promise.all([quote.refetch(), balance.refetch()])}
+    >
       <SawaTicket>
         <TicketHalf>
           <SawaChips label="You give" onChange={chooseGive} options={options} value={giveMint} />
           <View className="flex-row items-baseline gap-2">
+            {/* Measures the typed amount so the input hugs it and the token sits right after the number */}
+            <Text
+              aria-hidden
+              className="absolute font-display text-[44px] opacity-0"
+              onLayout={(e) => setAmountWidth(e.nativeEvent.layout.width)}
+              style={{ fontVariant: ['tabular-nums'] }}
+            >
+              {amountText || '0'}
+            </Text>
             <TextInput
               accessibilityLabel={`Amount of ${give.symbol} to give`}
-              className="min-w-16 shrink font-display text-[44px] text-ink dark:text-ink-dark"
+              className="font-display text-[44px] text-ink dark:text-ink-dark"
               inputMode="decimal"
               keyboardType="decimal-pad"
               onChangeText={(t) => setAmountText(t.replace(',', '.'))}
               placeholder="0"
               placeholderTextColor="#A9B6AF"
-              style={{ fontVariant: ['tabular-nums'], paddingHorizontal: 0, paddingVertical: 0 }}
+              style={{
+                fontVariant: ['tabular-nums'],
+                maxWidth: '75%',
+                paddingHorizontal: 0,
+                paddingVertical: 0,
+                width: amountWidth === null ? undefined : amountWidth + 6,
+              }}
               value={amountText}
             />
             <Text className="font-display-bold text-2xl text-muted dark:text-muted-dark">{give.symbol}</Text>
@@ -183,15 +214,32 @@ export function SawaFeatureOffer() {
             {q ? `About ${fmtFiat(q.fiat.giveValue, q.fiat.code)}` : `How much ${give.symbol} you give`}
           </Text>
           {held !== null ? (
-            <Text
-              className={`font-body-medium text-[15px] ${tooMuch ? 'text-alarm' : 'text-muted dark:text-muted-dark'}`}
-            >
-              {tooMuch
-                ? give.mint === 'sol'
-                  ? `More than you can offer: you have ${fmtAmount(held)} SOL and need about ${SOL_RESERVE} for fees.`
-                  : `More than the ${fmtAmount(held)} ${give.symbol} in your wallet.`
-                : `You have ${fmtAmount(held)} ${give.symbol}`}
-            </Text>
+            <View className="flex-row items-center gap-3">
+              <Text
+                className={`flex-1 font-body-medium text-[15px] ${tooMuch ? 'text-alarm' : 'text-muted dark:text-muted-dark'}`}
+              >
+                {tooMuch
+                  ? give.mint === 'sol'
+                    ? `More than you can offer: you have ${fmtAmount(held)} SOL and need about ${SOL_RESERVE} for fees.`
+                    : `More than the ${fmtAmount(held)} ${give.symbol} in your wallet.`
+                  : `You have ${fmtAmount(held)} ${give.symbol}`}
+              </Text>
+              {spendable ? (
+                <Pressable
+                  accessibilityHint={`Offers all the ${give.symbol} you can spend.`}
+                  accessibilityRole="button"
+                  className="min-h-9 justify-center rounded-full bg-jade-soft px-4 dark:bg-jade-deep"
+                  hitSlop={6}
+                  onPress={() => {
+                    haptics.select()
+                    setAmountText(maxText(spendable))
+                  }}
+                  style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.95 : 1 }] })}
+                >
+                  <Text className="font-body-medium text-[14px] text-jade-deep dark:text-ink-dark">Max</Text>
+                </Pressable>
+              ) : null}
+            </View>
           ) : null}
         </TicketHalf>
         <TicketSeam>
@@ -233,18 +281,14 @@ export function SawaFeatureOffer() {
         options={FIATS.map((f) => ({ label: f.toUpperCase(), value: f }))}
         value={fiat}
       />
-
-      <View className="pb-6">
-        <SawaButton
-          disabled={!q || tooMuch || makeOffer.isPending}
-          icon="qr-code-outline"
-          onPress={() => makeOffer.mutate()}
-        >
-          {makeOffer.isPending ? 'Preparing…' : 'Show offer code'}
-        </SawaButton>
-      </View>
     </ShellUiPage>
   )
+}
+
+/** The spendable amount as typed text, rounded down so Max never asks for more than is there. */
+function maxText(spendable: number) {
+  const floored = Math.floor(spendable * 1e6) / 1e6
+  return floored.toFixed(6).replace(/\.?0+$/, '')
 }
 
 function TicketAmountSmall({ align, label, value }: { align?: 'right'; label: string; value: string }) {
