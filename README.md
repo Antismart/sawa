@@ -156,4 +156,11 @@ an estimate and names the pool. "Data provided by CoinGecko" appears on every ra
 
 ## Screenshots
 
-_To add: rate card, offer code, B's check with matching rate, receipt._
+One real swap, start to finish: A offers 2.5 SOL for the demo token TAIL, and B accepts.
+
+| Rate card | Offer code | B's check | Receipt |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01-rate-card.png" width="200" alt="A's offer: 2.5 SOL for 152.8981 TAIL at the CoinGecko mid price, about KES 19,911, with the DEX slippage estimate"> | <img src="docs/screenshots/02-offer-code.png" width="200" alt="A's offer code, a QR with both amounts and the agreed rate"> | <img src="docs/screenshots/03-rate-check.png" width="200" alt="B's phone, with its own CoinGecko rate matching A's offer, ready to sign"> | <img src="docs/screenshots/04-receipt.png" width="200" alt="Receipt stamped Settled: 152.8981 TAIL received for 2.5 SOL, one transaction"> |
+| A picks what to give and sees the CoinGecko mid rate, the value in shillings, and what a DEX would cost instead. | A shows the unsigned offer for B to scan. | B's phone fetches the rate on its own and confirms it matches before B signs. | Both transfers land in one transaction, with the rate and time written into it. |
+
+_Captured on a local validator with the demo token, so the swap could be funded and completed end to end._
