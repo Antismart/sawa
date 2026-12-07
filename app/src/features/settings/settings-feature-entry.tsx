@@ -1,50 +1,55 @@
 import Constants from 'expo-constants'
-import Ionicons from '@expo/vector-icons/Ionicons'
-import { Link } from 'expo-router'
-import { Card } from 'heroui-native/card'
-import { Pressable, Text, View } from 'react-native'
+import { router } from 'expo-router'
+import { Linking, Text, View } from 'react-native'
 
+import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { replayOnboarding } from '@/features/sawa/data-access/onboarding-store'
-import { useTheme } from '@/features/shell/data-access/use-theme'
+import { SawaList, SawaListRow } from '@/features/sawa/ui/list'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { ShellUiThemeSwitcher } from '@/features/shell/ui/shell-ui-theme-switcher'
 import packageJson from '../../../package.json'
 
+const COINGECKO_URL = 'https://www.coingecko.com/en/api'
+
 export function SettingsFeatureEntry() {
-  const { tintColor } = useTheme()
+  const { cluster } = useAppCluster()
   const appName = Constants.expoConfig?.name ?? 'App'
-  const appVersion = packageJson.version
 
   return (
-    <ShellUiPage contentClassName="flex-1 justify-between gap-0">
-      <View className="gap-6">
-        <Link asChild href="/settings/cluster">
-          <Pressable accessibilityRole="button">
-            <Card className="gap-2 p-5">
-              <View className="flex-row items-center gap-2">
-                <Ionicons color={tintColor} name="server-outline" size={22} />
-                <Card.Title className="flex-1 text-xl font-bold">Network</Card.Title>
-                <Ionicons color={tintColor} name="chevron-forward" size={18} />
-              </View>
-              <Card.Description className="leading-relaxed">
-                Which Solana network Sawa and your wallet use.
-              </Card.Description>
-            </Card>
-          </Pressable>
-        </Link>
+    <ShellUiPage>
+      <SawaList title="Connection">
+        <SawaListRow
+          icon="server-outline"
+          onPress={() => router.push('/settings/cluster')}
+          subtitle={`Using ${cluster.label}`}
+          title="Network"
+        />
+      </SawaList>
+
+      <View className="gap-2">
+        <Text className="px-1 font-body-medium text-[13px] uppercase tracking-wider text-muted dark:text-muted-dark">
+          Appearance
+        </Text>
         <ShellUiThemeSwitcher />
-        <Pressable accessibilityRole="button" onPress={replayOnboarding}>
-          <Card className="gap-2 p-5">
-            <View className="flex-row items-center gap-2">
-              <Ionicons color={tintColor} name="sparkles-outline" size={22} />
-              <Card.Title className="flex-1 text-xl font-bold">How Sawa works</Card.Title>
-              <Ionicons color={tintColor} name="chevron-forward" size={18} />
-            </View>
-            <Card.Description className="leading-relaxed">Replay the three-step intro.</Card.Description>
-          </Card>
-        </Pressable>
       </View>
-      <Text className="w-full py-3 text-center text-muted">{`${appName} v${appVersion}`}</Text>
+
+      <SawaList title="About">
+        <SawaListRow
+          icon="sparkles-outline"
+          onPress={replayOnboarding}
+          subtitle="Replay the three-step intro"
+          title="How Sawa works"
+        />
+        <SawaListRow
+          accessibilityHint="Opens the CoinGecko website."
+          icon="stats-chart-outline"
+          onPress={() => void Linking.openURL(COINGECKO_URL)}
+          subtitle="Every rate is CoinGecko's mid price"
+          title="Prices by CoinGecko"
+        />
+      </SawaList>
+
+      <Text className="pb-4 text-center font-body text-[14px] text-muted dark:text-muted-dark">{`${appName} ${packageJson.version}`}</Text>
     </ShellUiPage>
   )
 }

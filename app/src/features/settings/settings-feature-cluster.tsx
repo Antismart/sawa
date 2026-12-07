@@ -28,7 +28,7 @@ export function SettingsFeatureCluster() {
             <Ionicons color={tintColor} name="server-outline" size={22} />
             <Card.Title className="text-xl font-bold">Network</Card.Title>
           </View>
-          <Card.Description className="leading-relaxed">
+          <Card.Description className="font-body leading-relaxed">
             Which Solana network Sawa and your wallet use.
           </Card.Description>
         </Card.Body>
@@ -47,7 +47,7 @@ export function SettingsFeatureCluster() {
               <Ionicons color={tintColor} name="link-outline" size={22} />
               <Card.Title className="text-xl font-bold">{selectedCluster.label} URL</Card.Title>
             </View>
-            <Card.Description className="leading-relaxed">
+            <Card.Description className="font-body leading-relaxed">
               Leave the URL empty to keep this network listed but switched off.
             </Card.Description>
           </Card.Body>
@@ -64,7 +64,7 @@ export function SettingsFeatureCluster() {
             placeholder="RPC URL"
             value={url}
           />
-          {status ? <Text className="text-sm text-muted dark:text-muted-dark">{status}</Text> : null}
+          {status ? <Text className="font-body text-sm text-muted dark:text-muted-dark">{status}</Text> : null}
           <View className="gap-3">
             <Button
               variant="outline"

@@ -18,7 +18,7 @@ export function ShellUiPageHeader({
         <Text className="flex-1 text-3xl font-semibold text-ink dark:text-ink-dark">{title}</Text>
       </View>
       {typeof description === 'string' ? (
-        <Text className="text-base leading-6 text-muted dark:text-muted-dark">{description}</Text>
+        <Text className="font-body text-base leading-6 text-muted dark:text-muted-dark">{description}</Text>
       ) : (
         description
       )}

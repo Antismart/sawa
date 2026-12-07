@@ -39,7 +39,7 @@ export function ToolsUiActionCard({
       <Card.Body className="gap-4">
         <View className="gap-1">
           <Card.Title className="text-xl font-bold">{title}</Card.Title>
-          <Card.Description className="leading-relaxed">{description}</Card.Description>
+          <Card.Description className="font-body leading-relaxed">{description}</Card.Description>
         </View>
         {renderExtra?.(text)}
         <Input autoCapitalize="none" editable={!isLoading} onChangeText={setText} placeholder="Text" value={text} />
