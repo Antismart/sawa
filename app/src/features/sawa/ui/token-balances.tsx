@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import type { Address } from '@solana/kit'
-import { Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { fromBaseUnits } from '@/features/sawa/core/amount'
@@ -8,10 +8,12 @@ import { resolveAsset } from '@/features/sawa/core/chain'
 import { balanceOf } from '@/features/sawa/data-access/preflight'
 import { tokensForCluster } from '@/features/sawa/tokens'
 import { fmtAmount } from '@/features/sawa/ui/format'
+import { useTheme } from '@/features/shell/data-access/use-theme'
 
 /** What this wallet holds of each token Sawa can swap on the current network. */
 export function SawaTokenBalances({ owner }: { owner: Address }) {
   const { client, cluster } = useAppCluster()
+  const { mutedColor } = useTheme()
   const balances = useQuery({
     queryFn: () =>
       Promise.all(
@@ -31,17 +33,21 @@ export function SawaTokenBalances({ owner }: { owner: Address }) {
   })
 
   return (
-    <View className="gap-3 rounded-[28px] bg-ticket px-6 py-5 dark:bg-ticket-dark">
-      <Text className="font-display-bold text-xl text-ink dark:text-ink-dark">Tokens you can swap</Text>
+    <View className="gap-4">
+      <View className="flex-row items-center justify-between">
+        <Text className="font-body text-[15px] text-muted dark:text-muted-dark">Balances</Text>
+        {/* Pull the screen down to refresh; this only shows that a background update is running. */}
+        {balances.isFetching && balances.data ? <ActivityIndicator color={mutedColor} size="small" /> : null}
+      </View>
       {balances.data ? (
         balances.data.map((b) => (
-          <View className="flex-row items-baseline justify-between" key={b.symbol}>
-            <Text className="font-body-medium text-[16px] text-ink dark:text-ink-dark">{b.symbol}</Text>
+          <View className="flex-row items-baseline justify-between gap-4" key={b.symbol}>
+            <Text className="font-display-bold text-lg text-ink dark:text-ink-dark">{b.symbol}</Text>
             {b.amount === null ? (
               <Text className="font-body text-[15px] text-muted dark:text-muted-dark">Not on this network</Text>
             ) : (
               <Text
-                className="font-display-bold text-lg text-ink dark:text-ink-dark"
+                className="font-display-bold text-2xl text-ink dark:text-ink-dark"
                 style={{ fontVariant: ['tabular-nums'] }}
               >
                 {b.amount}
@@ -51,7 +57,7 @@ export function SawaTokenBalances({ owner }: { owner: Address }) {
         ))
       ) : (
         <Text className="font-body text-[15px] text-muted dark:text-muted-dark">
-          {balances.isError ? "Couldn't load balances." : 'Loading balances…'}
+          {balances.isError ? "Couldn't load balances. Pull down to try again." : 'Loading balances…'}
         </Text>
       )}
     </View>

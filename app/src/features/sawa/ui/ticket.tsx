@@ -102,3 +102,14 @@ export function TicketRow({ label, value }: { label: string; value: string }) {
     </View>
   )
 }
+
+/** A plain label on the seam, for tickets that carry no rate (the wallet, say). */
+export function TicketTag({ text }: { text: string }) {
+  return (
+    <View className="rounded-full bg-jade-soft px-4 py-1.5 dark:bg-jade-deep">
+      <Text className="font-body-medium text-sm text-ink dark:text-ink-dark" numberOfLines={1}>
+        {text}
+      </Text>
+    </View>
+  )
+}

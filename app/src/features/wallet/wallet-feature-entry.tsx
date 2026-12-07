@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { SawaNote } from '@/features/sawa/ui/note'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
@@ -7,9 +8,16 @@ import { WalletUiConnectButton } from '@/features/wallet/ui/wallet-ui-connect-bu
 export function WalletFeatureEntry() {
   const wallet = useMobileWallet()
   const { account, connect } = wallet
+  const queryClient = useQueryClient()
+  const refresh = () =>
+    Promise.all(
+      ['sawa-token-balances', 'get-primary-skr-domain', 'has-seeker-genesis-token'].map((key) =>
+        queryClient.refetchQueries({ queryKey: [key], type: 'active' }),
+      ),
+    )
 
   return (
-    <ShellUiPage>
+    <ShellUiPage onRefresh={account ? refresh : undefined}>
       {account ? (
         <WalletFeatureConnected account={account} wallet={wallet} />
       ) : (
