@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { ClusterUiSelect } from '@/features/cluster/ui/cluster-ui-select'
 import { SawaButton } from '@/features/sawa/ui/button'
+import { SawaMark } from '@/features/sawa/ui/mark'
 import { shortAddress } from '@/features/sawa/ui/format'
 import { SawaTicket, TicketHalf, TicketRate, TicketSeam } from '@/features/sawa/ui/ticket'
 
@@ -28,9 +29,7 @@ export function SawaFeatureHome() {
     >
       <View className="flex-row items-center justify-between">
         <View accessibilityLabel="Sawa" className="flex-row items-center gap-2">
-          <View className="h-9 w-9 items-center justify-center rounded-full bg-jade">
-            <Text className="font-display text-2xl leading-8 text-white">=</Text>
-          </View>
+          <SawaMark size={38} />
           <Text className="font-display text-[28px] text-ink dark:text-ink-dark">sawa</Text>
         </View>
         <ClusterUiSelect contentWidth={260} triggerClassName="min-w-32 rounded-full px-3 py-2" />

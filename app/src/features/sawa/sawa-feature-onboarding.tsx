@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { finishOnboarding } from '@/features/sawa/data-access/onboarding-store'
 import { SawaButton } from '@/features/sawa/ui/button'
+import { SawaMark } from '@/features/sawa/ui/mark'
 import { IllustrationBothSign, IllustrationMeet, IllustrationSamePrice } from '@/features/sawa/ui/illustrations'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 
@@ -67,9 +68,7 @@ export function SawaFeatureOnboarding() {
     >
       <View className="h-12 flex-row items-center justify-between px-5">
         <View accessibilityLabel="Sawa" className="flex-row items-center gap-2">
-          <View className="h-7 w-7 items-center justify-center rounded-full bg-jade">
-            <Text className="font-display text-lg leading-6 text-white">=</Text>
-          </View>
+          <SawaMark size={30} />
           <Text className="font-display text-xl text-ink dark:text-ink-dark">sawa</Text>
         </View>
         {last ? null : (
