@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/sawa-logo-dark.svg">
+    <img alt="Sawa" src="brand/sawa-logo.svg" width="320">
+  </picture>
+</p>
+
 # Sawa
 
 **Swap tokens face to face at the fair mid price.** Two people in the same room agree a trade at the
