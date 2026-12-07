@@ -1,7 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import type { ComponentProps, ReactNode } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, Text } from 'react-native'
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated'
 
+import { haptics } from '@/features/sawa/ui/haptics'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 
 type Variant = 'primary' | 'secondary' | 'quiet'
@@ -17,6 +19,9 @@ const label: Record<Variant, string> = {
   secondary: 'text-ink dark:text-ink-dark',
 }
 
+const SPRING = { damping: 18, mass: 0.6, stiffness: 420 }
+
+/** Presses in under the thumb and ticks, like a physical key, rather than fading like a link. */
 export function SawaButton({
   children,
   disabled,
@@ -31,6 +36,9 @@ export function SawaButton({
   variant?: Variant
 }) {
   const { isDark } = useTheme()
+  const reduced = useReducedMotion()
+  const scale = useSharedValue(1)
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }))
   const iconColor =
     variant === 'primary'
       ? '#FFFFFF'
@@ -46,15 +54,25 @@ export function SawaButton({
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({ opacity: disabled ? 0.4 : pressed ? 0.85 : 1 })}
+      onPress={() => {
+        haptics.tap()
+        onPress()
+      }}
+      onPressIn={() => {
+        if (!reduced) scale.set(withSpring(0.96, SPRING))
+      }}
+      onPressOut={() => {
+        scale.set(withSpring(1, SPRING))
+      }}
+      style={{ opacity: disabled ? 0.4 : 1 }}
     >
-      <View
+      <Animated.View
         className={`flex-row items-center justify-center gap-2 rounded-full px-6 ${variant === 'quiet' ? 'h-11' : 'h-14'} ${box[variant]}`}
+        style={style}
       >
         {icon ? <Ionicons color={iconColor} name={icon} size={20} /> : null}
         <Text className={`font-body-medium text-[17px] ${label[variant]}`}>{children}</Text>
-      </View>
+      </Animated.View>
     </Pressable>
   )
 }

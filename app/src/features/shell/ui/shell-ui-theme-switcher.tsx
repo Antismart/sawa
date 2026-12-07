@@ -5,6 +5,7 @@ import { Pressable, Text, View } from 'react-native'
 
 import type { Theme } from '@/features/shell/data-access/use-theme'
 import { setTheme, useTheme } from '@/features/shell/data-access/use-theme'
+import { haptics } from '@/features/sawa/ui/haptics'
 
 type ThemeIcon = ComponentProps<typeof Ionicons>['name']
 
@@ -28,7 +29,11 @@ export function ShellUiThemeSwitcher() {
             isSelected={isSelected}
             key={theme.name}
             label={theme.label}
-            onPress={() => setTheme(theme.name)}
+            onPress={() => {
+              if (isSelected) return
+              haptics.select()
+              setTheme(theme.name)
+            }}
           />
         )
       })}

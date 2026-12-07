@@ -1,5 +1,7 @@
 import { Pressable, Text, View } from 'react-native'
 
+import { haptics } from '@/features/sawa/ui/haptics'
+
 export function SawaChips<T extends string>({
   label,
   onChange,
@@ -21,10 +23,15 @@ export function SawaChips<T extends string>({
             <Pressable
               accessibilityRole="radio"
               accessibilityState={{ checked: selected }}
-              className={`rounded-full border-2 px-4 py-2 ${selected ? 'border-ink bg-ink dark:border-ink-dark dark:bg-ink-dark' : 'border-ink/15 bg-transparent dark:border-ink-dark/20'}`}
+              className={`min-h-11 justify-center rounded-full border-2 px-4 ${selected ? 'border-ink bg-ink dark:border-ink-dark dark:bg-ink-dark' : 'border-ink/15 bg-transparent dark:border-ink-dark/20'}`}
               key={o.value}
-              android_ripple={{ borderless: false, color: 'transparent' }}
-              onPress={() => onChange(o.value)}
+              hitSlop={4}
+              onPress={() => {
+                if (selected) return
+                haptics.select()
+                onChange(o.value)
+              }}
+              style={({ pressed }) => ({ transform: [{ scale: pressed && !selected ? 0.95 : 1 }] })}
             >
               <Text
                 className={`font-body-medium text-[15px] ${selected ? 'text-paper dark:text-paper-dark' : 'text-ink dark:text-ink-dark'}`}

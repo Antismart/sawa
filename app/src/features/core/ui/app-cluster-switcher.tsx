@@ -7,6 +7,7 @@ import { cn } from 'heroui-native/utils'
 import { Pressable, View } from 'react-native'
 
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
+import { haptics } from '@/features/sawa/ui/haptics'
 
 export function AppClusterSwitcher({
   onSelectCluster,
@@ -35,6 +36,7 @@ export function AppClusterSwitcher({
             )}
             key={cluster.id}
             onPress={() => {
+              if (!isSelected) haptics.select()
               onSelectCluster?.(cluster.id)
 
               if (cluster.isEnabled) {
