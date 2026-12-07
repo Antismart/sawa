@@ -11,7 +11,7 @@
       "package": "app.sawa.mobile",
       "predictiveBackGestureEnabled": false,
       "permissions": ["android.permission.CAMERA"],
-      "versionCode": 2
+      "versionCode": 3
     },
     "experiments": {
       "reactCompiler": true,
@@ -63,6 +63,6 @@
       "favicon": "./assets/images/favicon.png",
       "output": "static"
     },
-    "version": "0.1.1"
+    "version": "0.1.2"
   }
 }
